@@ -11,7 +11,7 @@
 :root{color-scheme:light;--sea:#8fd6dc;--ink:#1d3a4a;--soft:#4b6471;--red:#e5483d;--red2:#c2352b;--teal:#24696b;--sun:#f6b93b;--mint:#e4f4ee;--line:#d3e5de;--paper:#fff;--disp:"Grandstander Variable","Grandstander","Baloo 2",ui-rounded,"Comic Sans MS",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overscroll-behavior:none}
-body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 "Figtree Variable","Figtree",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--sea);color:var(--ink);font:14px/1.5 "Figtree Variable","Figtree",system-ui,sans-serif;overflow:hidden}
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -30,10 +30,10 @@ svg.i{display:block;width:100%;height:100%}
 .pin{transition:opacity .3s ease-in-out;position:absolute;left:0;top:0;width:48px;height:56px;margin:-56px 0 0 -24px;pointer-events:auto;will-change:transform;z-index:2}
 .pin b{position:absolute;inset:0 0 8px;border-radius:50%;background:#fff;border:3px solid var(--ink);padding:5px;transition:transform .32s cubic-bezier(.5,0,.2,1.25);transform-origin:50% 115%}
 .pin::after{content:"";position:absolute;left:18px;top:44px;border:6px solid transparent;border-top:9px solid var(--ink)}
-.pin i{position:absolute;right:-5px;top:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font:700 13px/22px var(--disp);text-align:center;z-index:2;padding-top:1px}
+.pin i{position:absolute;right:-5px;top:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font:700 12px/22px var(--disp);text-align:center;z-index:2;padding-top:1px}
 .pin.o b{border-style:dashed}
 .pin.done i{background:var(--teal)}
-.pin span{position:absolute;top:56px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.25;padding:3px 8px;border-radius:8px;display:none}
+.pin span{position:absolute;top:56px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;font-weight:600;line-height:1.25;padding:3px 8px;border-radius:8px;display:none}
 .pin.lab span{display:block}
 .pin.on{z-index:4}.pin.on b{transform:scale(1.28);background:#fff3d3}
 .pin.on span{display:block;background:var(--red2)}
@@ -41,8 +41,8 @@ svg.i{display:block;width:100%;height:100%}
 #car{position:absolute;left:0;top:0;width:46px;height:46px;margin:-38px 0 0 -23px;z-index:3;pointer-events:none;will-change:transform}
 #top{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:8;display:flex;align-items:flex-start;gap:8px;pointer-events:none;right:12px}
 #top>*{pointer-events:auto}
-h1{margin:0;white-space:nowrap;font:700 19px/1.1 var(--disp);background:var(--red2);color:#fff;padding:10px 16px 8px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);padding-right:24px}
-#count{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap}
+h1{margin:0;white-space:nowrap;font:700 17px/1.1 var(--disp);background:var(--red2);color:#fff;padding:10px 16px 8px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);padding-right:24px}
+#count{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:12px;line-height:1.3;white-space:nowrap}
 #ctl{position:absolute;right:12px;top:calc(62px + env(safe-area-inset-top,0px));z-index:8;display:grid;gap:8px}
 #ctl button{width:44px;height:44px;border-radius:14px;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center}
 #ctl button[aria-pressed=true]{background:var(--sun)}
@@ -63,21 +63,21 @@ h1{margin:0;white-space:nowrap;font:700 19px/1.1 var(--disp);background:var(--re
 #grip{height:34px;flex:none;width:100%;display:grid;place-items:center;touch-action:none;cursor:grab}
 #grip::before{content:"";width:48px;height:5px;border-radius:3px;background:#a9c3ba}
 #tabs{display:flex;gap:4px;padding:0 12px 6px;flex:none}
-#tabs button{flex:1;min-height:44px;border-radius:14px;font:600 15px/1 var(--disp);padding-top:3px;color:var(--soft)}
+#tabs button{flex:1;min-height:44px;border-radius:14px;font:600 13px/1 var(--disp);padding-top:3px;color:var(--soft)}
 #tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 #days{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;flex:none;scrollbar-width:none;border-bottom:2px dashed var(--line)}
 #days::-webkit-scrollbar{display:none}
-#days button{flex:none;width:58px;height:74px;border-radius:14px;background:var(--mint);position:relative;font-size:13px;line-height:1.1;color:var(--soft);display:grid;justify-items:center;align-content:center}
-#days b{font:700 21px/1 var(--disp);color:var(--ink);padding-top:2px}
+#days button{flex:none;width:58px;height:74px;border-radius:14px;background:var(--mint);position:relative;font-size:12px;line-height:1.1;color:var(--soft);display:grid;justify-items:center;align-content:center}
+#days b{font:700 18px/1 var(--disp);color:var(--ink);padding-top:2px}
 #days span{width:26px;height:26px;margin-top:-1px}
 #days button[aria-current=true]{background:var(--sun);color:var(--ink);outline:2.5px solid var(--ink);outline-offset:-2.5px}
 #days button.now::after{content:"";position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 #body{overflow-y:auto;flex:1;overscroll-behavior:contain;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));position:relative}
-#body h2{font:700 27px/1.08 var(--disp);margin:0 0 4px;text-wrap:balance}
+#body h2{font:700 24px/1.08 var(--disp);margin:0 0 4px;text-wrap:balance}
 #body p{margin:0}
 .pl{color:var(--red2);font-weight:700;margin-bottom:8px!important}
 .cek{background:#fff0c9;border-radius:16px;padding:12px 14px;margin:14px 0 4px}
-.cek strong{font:700 16px/1.2 var(--disp)}
+.cek strong{font:700 14px/1.2 var(--disp)}
 .cek ul{margin:4px 0 0;padding-left:20px}.cek li{margin:4px 0}
 .ab{display:flex;gap:8px;margin-top:14px;background:var(--mint);border-radius:16px;padding:5px}
 .ab button{flex:1;min-height:44px;border-radius:12px;font-weight:700;padding:4px 8px}
@@ -87,50 +87,50 @@ ol.st>li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr)
 ol.st>li:not(:last-child)::before{content:"";position:absolute;left:27px;top:58px;bottom:2px;border-left:3px dashed #9cc9ba}
 .ic{width:56px;height:56px;border-radius:50%;background:var(--mint);padding:8px;border:3px solid transparent;position:relative}
 li.on .ic{border-color:var(--red);background:#fff3d3}
-.tm{font-weight:700;color:var(--red2);font-size:15px;line-height:1.3}
-.tm em{font-style:normal;background:var(--mint);color:var(--teal);border-radius:7px;padding:1px 7px;margin-left:4px;font-size:13px}
-.nm{font:700 19px/1.15 var(--disp);display:block;text-align:left;padding:3px 0 2px}
+.tm{font-weight:700;color:var(--red2);font-size:13px;line-height:1.3}
+.tm em{font-style:normal;background:var(--mint);color:var(--teal);border-radius:7px;padding:1px 7px;margin-left:4px;font-size:12px}
+.nm{font:700 17px/1.15 var(--disp);display:block;text-align:left;padding:3px 0 2px}
 details{margin-top:6px}summary{font-weight:700;color:var(--teal);cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"+";font:700 18px/20px var(--disp);width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;padding-top:1px}
+summary::before{content:"+";font:700 16px/20px var(--disp);width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;padding-top:1px}
 details[open] summary::before{content:"–"}
 details ul{margin:2px 0 4px;padding-left:20px}details li{margin:4px 0}
 .ac{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.ac a,.ac button{min-height:44px;border-radius:13px;padding:0 14px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;border:2px solid var(--line)}
+.ac a,.ac button{min-height:44px;border-radius:13px;padding:0 14px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;text-decoration:none;border:2px solid var(--line)}
 .ac a svg{width:20px;height:20px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}.ac .kt{background:var(--sun);border-color:var(--sun)}.ac .kc{background:#fde7e4;border-color:#fde7e4;color:#a32a21}.ac .ks,.ac .kw{background:var(--mint);border-color:var(--mint);color:#174f51}.ac.hub{margin-top:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hub a{line-height:1.2;padding:6px 10px}
 .ac button{border-style:dashed;border-color:#9cc9ba}
 .ac button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.stamp{position:absolute;right:0;top:-2px;width:74px;height:74px;border:3px double var(--red);border-radius:50%;color:var(--red2);font:700 14px/1.05 var(--disp);display:grid;place-items:center;text-align:center;transform:rotate(-14deg);opacity:.9;pointer-events:none;background:rgba(255,255,255,.75)}
+.stamp{position:absolute;right:0;top:-2px;width:74px;height:74px;border:3px double var(--red);border-radius:50%;color:var(--red2);font:700 12px/1.05 var(--disp);display:grid;place-items:center;text-align:center;transform:rotate(-14deg);opacity:.9;pointer-events:none;background:rgba(255,255,255,.75)}
 .stamp.new{animation:thud .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes thud{from{transform:rotate(10deg) scale(2.4);opacity:0}}
 .wa{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;background:#1b7a4b;color:#fff;font-weight:700;text-decoration:none;margin-top:4px}
 .nx{display:flex;gap:8px;margin-top:10px}.nx button{flex:1;min-height:48px;border-radius:16px;background:var(--mint);font-weight:700}
 .nx button:disabled{opacity:.4;cursor:default}
 .sec{padding:18px 0;border-bottom:2px dashed var(--line)}.sec:first-of-type{padding-top:8px}.sec:last-child{border:0}
-.sec h3{font:700 20px/1.1 var(--disp);margin:0 0 8px;display:flex;align-items:center;gap:10px}.sec h3 span{width:38px;height:38px;flex:none}
+.sec h3{font:700 18px/1.1 var(--disp);margin:0 0 8px;display:flex;align-items:center;gap:10px}.sec h3 span{width:38px;height:38px;flex:none}
 .sec ul{margin:0;padding-left:20px}.sec li{margin:6px 0}
-.row{padding:8px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 10px}.row b{color:var(--red2)}.row small{grid-column:2;font-size:15px;color:var(--soft)}
-.nt{color:var(--soft);font-size:15px;margin-top:6px!important}
+.row{padding:8px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 10px}.row b{color:var(--red2)}.row small{grid-column:2;font-size:13px;color:var(--soft)}
+.nt{color:var(--soft);font-size:13px;margin-top:6px!important}
 .ck{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
 .ck input{appearance:none;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:8px;flex:none;margin:0;display:grid;place-items:center;cursor:pointer}
 .ck input:checked{background:var(--teal);border-color:var(--teal)}.ck input:checked::after{content:"";width:12px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
-.ck input:checked~span{text-decoration:line-through;color:var(--soft)}.ck small{margin-left:auto;font-size:14px;color:var(--soft);white-space:nowrap}
+.ck input:checked~span{text-decoration:line-through;color:var(--soft)}.ck small{margin-left:auto;font-size:12px;color:var(--soft);white-space:nowrap}
 .bar{height:20px;border-radius:10px;background:var(--mint);overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,#f0685e 12px 24px);border-radius:10px;transition:width .6s cubic-bezier(.6,0,.2,1)}
 .alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 6px}
-.alb button{display:grid;justify-items:center;font-size:13px;line-height:1.2;gap:4px;align-content:start}
+.alb button{display:grid;justify-items:center;font-size:12px;line-height:1.2;gap:4px;align-content:start}
 .alb span{width:60px;height:60px;border-radius:50%;padding:9px;border:2.5px dashed #a9c9be}.alb span svg{filter:grayscale(1);opacity:.35}
 .alb .y span{border:0;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--sun),0 4px 8px 4px rgba(29,58,74,.16)}.alb .y span svg{filter:none;opacity:1}
 @media(min-width:860px){
 #sheet{left:auto;right:16px;top:16px;bottom:16px;width:430px;height:auto!important;border-radius:26px;box-shadow:0 0 0 3px var(--ink)}
-#grip{display:none}#tabs{padding-top:12px}#ctl{right:464px;top:20px}#top{right:470px;top:20px;left:20px}h1{font-size:25px}}
+#grip{display:none}#tabs{padding-top:12px}#ctl{right:464px;top:20px}#top{right:470px;top:20px;left:20px}h1{font-size:22px}}
 @media(max-height:560px) and (max-width:859px){#sheet{left:auto;width:min(400px,54%);height:100%!important;border-radius:24px 0 0 24px;box-shadow:-3px 0 0 var(--ink)}#grip{display:none}#tabs{padding-top:10px}#top{right:55%}#count{display:none}#ctl{right:auto;left:12px;top:60px}}
 </style>
 <style>
 #mcard{position:absolute;left:12px;right:12px;bottom:calc(var(--h,54%) + 12px);z-index:8;transition:bottom .42s cubic-bezier(.5,0,.15,1);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;align-items:center;animation:mc .34s cubic-bezier(.45,0,.15,1.15)}
 #mcard[hidden]{display:none}@keyframes mc{from{transform:translateY(26px) scale(.94);opacity:0}}
-#mcard .mi{width:52px;height:52px}#mcard>p,#mcard .ac{grid-column:1/-1}#mcard>div:nth-child(2){padding-right:36px}.sec h4{font:700 16px/1.2 var(--disp);margin:14px 0 10px}.mk em{font-style:normal;color:var(--red2);font-weight:700}#mcard small{display:inline-block;background:var(--sun);border-radius:7px;padding:1px 8px;font-size:13px;font-weight:700}
-#mcard b{display:block;font:700 19px/1.15 var(--disp);padding-top:4px}#mcard p{margin:3px 0 0;font-size:15px;line-height:1.4}#mcard .cl{color:var(--red2);font-weight:700}
-#mcard .x{position:absolute;right:2px;top:2px;width:44px;height:44px;font:700 26px/1 var(--disp)}
+#mcard .mi{width:52px;height:52px}#mcard>p,#mcard .ac{grid-column:1/-1}#mcard>div:nth-child(2){padding-right:36px}.sec h4{font:700 14px/1.2 var(--disp);margin:14px 0 10px}.mk em{font-style:normal;color:var(--red2);font-weight:700}#mcard small{display:inline-block;background:var(--sun);border-radius:7px;padding:1px 8px;font-size:12px;font-weight:700}
+#mcard b{display:block;font:700 17px/1.15 var(--disp);padding-top:4px}#mcard p{margin:3px 0 0;font-size:13px;line-height:1.4}#mcard .cl{color:var(--red2);font-weight:700}
+#mcard .x{position:absolute;right:2px;top:2px;width:44px;height:44px;font:700 23px/1 var(--disp)}
 @media(min-width:860px){#mcard{right:auto;left:20px;bottom:20px;width:400px}}
 @media(max-height:560px) and (max-width:859px){#mcard{right:auto;bottom:12px;width:44%}}
 </style><div id="mcard" role="dialog" aria-label="Landmark" hidden></div>
@@ -140,22 +140,22 @@ details ul{margin:2px 0 4px;padding-left:20px}details li{margin:4px 0}
 <div id="body" tabindex="-1"></div></section>
 <style>
 .mem{display:flex;gap:8px;overflow-x:auto;margin:10px 0 0;scrollbar-width:none;padding-bottom:2px}.mem::-webkit-scrollbar{display:none}
-.mem button{flex:none;width:72px;height:72px;border-radius:16px;background:#fff3d3;font-size:13px;font-weight:700;display:grid;place-items:center;align-content:center;gap:1px;color:#6a4708}.mem button+button{background:var(--mint);color:#174f51}
+.mem button{flex:none;width:72px;height:72px;border-radius:16px;background:#fff3d3;font-size:12px;font-weight:700;display:grid;place-items:center;align-content:center;gap:1px;color:#6a4708}.mem button+button{background:var(--mint);color:#174f51}
 .mem svg,.big svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mem .ph{padding:0;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}.mem img,.wall img,.pk img{width:100%;height:100%;object-fit:cover;display:block}
-.note input,#swho,#scap{width:100%;min-height:44px;border:2px solid var(--line);border-radius:13px;padding:8px 12px;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff;margin-top:8px}
-.mis{background:#e4f4ee;border-radius:16px;padding:12px 14px;margin:14px 0 4px}.mis strong{font:700 16px/1.2 var(--disp)}.mis .mem button+button{background:#fff}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;border-radius:16px;background:var(--red2);color:#fff;font:700 18px/1.1 var(--disp);margin:4px 0 10px}.big:disabled,.sb button:disabled{opacity:.45}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.wall button{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.wall em{position:absolute;inset:auto 0 0;background:rgba(29,58,74,.82);color:#fff;font-style:normal;font-size:13px;line-height:1.2;padding:4px 6px;text-align:left;max-height:40px;overflow:hidden}
+.note input,#swho,#scap{width:100%;min-height:44px;border:2px solid var(--line);border-radius:13px;padding:8px 12px;font:14px/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff;margin-top:8px}
+.mis{background:#e4f4ee;border-radius:16px;padding:12px 14px;margin:14px 0 4px}.mis strong{font:700 14px/1.2 var(--disp)}.mis .mem button+button{background:#fff}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;border-radius:16px;background:var(--red2);color:#fff;font:700 16px/1.1 var(--disp);margin:4px 0 10px}.big:disabled,.sb button:disabled{opacity:.45}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.wall button{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.wall em{position:absolute;inset:auto 0 0;background:rgba(29,58,74,.82);color:#fff;font-style:normal;font-size:12px;line-height:1.2;padding:4px 6px;text-align:left;max-height:40px;overflow:hidden}
 .gal{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600;margin:10px 0}.gal input{width:24px;height:24px;flex:none;accent-color:var(--teal)}
 .pin.pic b{padding:0;overflow:hidden;border-color:var(--red2)}.pin.pic img{width:100%;height:100%;object-fit:cover;display:block}
-#toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;width:max-content;max-width:calc(100% - 32px);font-weight:600;font-size:15px;line-height:1.35}#toast[hidden],#studio[hidden]{display:none}
+#toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;width:max-content;max-width:calc(100% - 32px);font-weight:600;font-size:13px;line-height:1.35}#toast[hidden],#studio[hidden]{display:none}
 #studio{position:fixed;inset:0;z-index:40;background:#16303e;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
-#studio>*{max-width:560px;margin-inline:auto}.sh{display:flex;align-items:center;gap:8px}.sh b{font:700 21px/1.1 var(--disp)}.sh .x{width:44px;height:44px;font:700 30px/1 var(--disp);margin-left:-10px}
+#studio>*{max-width:560px;margin-inline:auto}.sh{display:flex;align-items:center;gap:8px}.sh b{font:700 18px/1.1 var(--disp)}.sh .x{width:44px;height:44px;font:700 26px/1 var(--disp);margin-left:-10px}
 .sv{display:grid;place-items:center;height:min(58vh,620px);margin:6px auto 12px!important}.sv img,.sv video{max-width:100%;max-height:min(58vh,620px);border-radius:14px;display:block;-webkit-touch-callout:default;user-select:auto}.ld{font-weight:600;text-align:center}
 .tp,.pk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}.tp button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#2a4b5c;font-weight:700}.tp [aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .op{display:grid;gap:8px}.op .ab{margin:0;background:#2a4b5c}.op .ab [aria-pressed=true]{background:#fff;color:var(--ink)}.hl{display:block;font-weight:700;margin:14px 0 4px}#scap,#swho{margin-top:0}#studio .ac button{color:#fff;border-color:#5d8193}
 .pk button{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;opacity:.6}.pk [aria-pressed=true]{opacity:1;outline:4px solid var(--sun);outline-offset:-4px}
-.sb{display:flex;gap:8px;margin-top:18px!important}.sb button{min-height:54px;padding:0 18px;border-radius:16px;background:#2a4b5c;font-weight:700}.sb .big{flex:1;margin:0;background:var(--red2);width:auto}.tip,.vw{font-size:15px;line-height:1.4;margin:10px auto!important;color:#d6e6ec}
+.sb{display:flex;gap:8px;margin-top:18px!important}.sb button{min-height:54px;padding:0 18px;border-radius:16px;background:#2a4b5c;font-weight:700}.sb .big{flex:1;margin:0;background:var(--red2);width:auto}.tip,.vw{font-size:13px;line-height:1.4;margin:10px auto!important;color:#d6e6ec}
 @media(min-width:860px){.sv{height:56vh}}
 </style><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fgal" accept="image/*" multiple hidden><input type="file" id="frest" accept=".json,application/json" hidden>
 <div id="studio" role="dialog" aria-label="Photo studio" hidden></div><div id="toast" role="status" hidden></div>
@@ -370,6 +370,7 @@ const FUN={
 '30-des':['Freeze the second the Eiffel Tower starts to sparkle.','She sparkles on the hour. We screamed on time.','Tiap jam dia berkelip, tiap jam kita teriak.'],
 '31-des':['A New Year toast with airplane juice.','New year, same window seat.','Tahun baru, tetap rebutan kursi jendela.'],
 '1-jan':['The first Indonesian meal back home.','Home. Already missing the cold.','Udah di rumah, udah kangen dinginnya.']};
+const MORE={"16-des":{"en":["Passports ready. Jackets packed. Sunscreen staying home.","Leaving 32 degrees for minus 2. On purpose.","Window seat secured. Snacks secured. Adventure loading.","Dubai at midnight is just a very shiny corridor."],"id":["Paspor aman, jaket aman, mental belum tentu.","Dari 32 derajat ke minus 2. Sengaja.","Kursi jendela udah diamankan, camilan juga.","Transit di Dubai tengah malam, mata tinggal lima watt."]},"17-des":{"en":["Two countries before dinner. Easy.","Bonjour Paris, see you very soon.","Jet lag who? We have croissants.","The train is so smooth, my coffee did not even notice."],"id":["Dua negara sebelum makan malam.","Bonjour Paris, nanti kita ketemu lagi ya.","Jet lag? Ga kenal, yang penting croissant.","Keretanya mulus banget, kopinya ga tumpah sama sekali."]},"18-des":{"en":["Today's dress code: penguin casual.","Front row seats for the cutest parade in Switzerland.","Gluhwein for the grown-ups, hot chocolate for the champions.","Basel smells like cinnamon and roasted almonds."],"id":["Dress code hari ini: gaya penguin.","Duduk paling depan buat parade paling lucu.","Yang dewasa minum gluhwein, yang kecil cokelat panas.","Basel wanginya kayu manis sama kacang panggang."]},"19-des":{"en":["Above the clouds and slightly out of breath.","The cable car spins. So did our stomachs.","Snow on the eyelashes, smiles on the faces.","Proof that we touched a glacier and lived."],"id":["Di atas awan, napas tinggal setengah.","Kereta gantungnya muter, perut ikut muter.","Salju di bulu mata, senyum di muka.","Bukti kita pernah megang gletser dan selamat."]},"20-des":{"en":["Lakes so blue they look photoshopped. They are not.","Every window seat on this train is a postcard.","Slow train, fast heartbeats.","Somewhere between Luzern and a fairytale."],"id":["Danaunya biru banget, kayak diedit. Padahal nggak.","Tiap jendela kereta ini isinya kartu pos.","Keretanya pelan, deg-degannya kencang.","Di antara Luzern dan negeri dongeng."]},"21-des":{"en":["Brakes are just a suggestion.","Who needs a ski lesson when you have a sledge?","Cold cheeks, warm hearts, wet trousers.","Snowball fight results: everyone lost, everyone laughed."],"id":["Rem itu cuma saran.","Ngapain les ski kalau ada kereta luncur.","Pipi dingin, hati hangat, celana basah.","Perang bola salju: semua kalah, semua ketawa."]},"22-des":{"en":["Up here, even the cows have a better view than us at home.","No cars, no traffic, just bells and snow.","Walking in a real-life snow globe.","The Eiger said hi. We said wow."],"id":["Di sini, sapi aja pemandangannya lebih bagus dari rumah kita.","Ga ada mobil, ga ada macet, cuma lonceng sama salju.","Jalan-jalan di dalam bola salju beneran.","Eiger nyapa, kita cuma bisa bilang wow."]},"23-des":{"en":["Slow morning, hot chocolate, zero alarms.","Interlaken: where doing nothing feels like a holiday.","Today we collected views and Swiss chocolate.","Recharging before Christmas in Paris."],"id":["Pagi santai, cokelat panas, tanpa alarm.","Interlaken: santai aja udah berasa liburan.","Hari ini koleksi pemandangan sama cokelat Swiss.","Isi baterai dulu sebelum Natal di Paris."]},"24-des":{"en":["Goodbye mountains, hello city lights.","Christmas Eve on a fast train. Santa would approve.","Four suitcases, zero left behind. A Christmas miracle.","Swapping snow boots for Paris sneakers."],"id":["Dadah gunung, halo lampu kota.","Malam Natal di kereta cepat. Sinterklas pasti setuju.","Empat koper, ga ada yang ketinggalan. Keajaiban Natal.","Ganti sepatu salju jadi sepatu jalan-jalan Paris."]},"25-des":{"en":["Merry Christmas from under the tallest tree in Paris.","The Eiffel Tower is even bigger in real life.","Our Christmas tree this year is made of iron.","Joyeux Noel from the whole family."],"id":["Selamat Natal dari bawah pohon tertinggi di Paris.","Aslinya Eiffel jauh lebih gede dari di foto.","Pohon Natal kita tahun ini dari besi.","Joyeux Noel dari kami sekeluarga."]},"26-des":{"en":["Our suitcases did not agree to this.","Discounts were found. Wallets were lost.","Shopping counts as cardio, right?","We came for one jacket. We left with a plan for a second suitcase."],"id":["Kopernya belum setuju sama belanjaan ini.","Diskonnya ketemu, dompetnya hilang.","Belanja itu olahraga juga kan?","Niatnya beli satu jaket, pulangnya mikirin koper kedua."]},"27-des":{"en":["Mona Lisa is smaller than expected. Our pastry box is bigger.","Art in the morning, macarons in the afternoon.","Le Marais, where every corner is a photo.","Museum legs, but worth it."],"id":["Mona Lisa lebih kecil dari bayangan, kotak kuenya lebih besar.","Pagi lihat seni, sore makan macaron.","Di Le Marais tiap sudut minta difoto.","Kaki pegal muter museum, tapi worth it."]},"28-des":{"en":["French pharmacy: the real Paris attraction.","Glowing skin loading. Please wait.","Shopping list: long. Patience: short. Basket: full.","Came back with a bag of serums and zero regrets."],"id":["Apotek Prancis: tempat wisata yang sebenarnya.","Glowing loading, mohon tunggu.","Daftar belanja panjang, sabar pendek, keranjang penuh.","Pulang bawa sekantong serum, ga ada nyesel."]},"29-des":{"en":["We went inside a real submarine. Nobody got seasick.","Science, but make it fun.","Spot the family in the shiny ball.","Today we were explorers, scientists and very tired."],"id":["Masuk kapal selam beneran, ga ada yang mabuk laut.","Belajar sains tapi seru.","Cari keluarga kami di bola yang mengkilap.","Hari ini jadi penjelajah, ilmuwan, dan capek banget."]},"30-des":{"en":["Five minutes of sparkle, a lifetime of memories.","Paris at night is a different city.","Lights on, phones up, jaws dropped.","The last full day, and the brightest one."],"id":["Lima menit berkelip, kenangan seumur hidup.","Paris kalau malam beda banget.","Lampu nyala, HP diangkat, mulut melongo.","Hari penuh terakhir, sekaligus yang paling terang."]},"31-des":{"en":["Counting down to the new year at 35,000 feet.","Happy New Year from somewhere above the clouds.","The best fireworks were the memories.","New year, new stamps in the passport."],"id":["Hitung mundur tahun baru di ketinggian 35.000 kaki.","Selamat tahun baru dari atas awan.","Kembang api terbaik itu kenangannya.","Tahun baru, cap paspor baru."]},"1-jan":{"en":["Back to sambal, back to sunshine.","Unpacking the suitcase, keeping the memories packed.","Same family, many more stories.","Home sweet hot home."],"id":["Balik ke sambal, balik ke matahari.","Koper dibongkar, kenangannya tetap disimpan.","Keluarga yang sama, cerita yang makin banyak.","Rumahku, panas tapi nyaman."]}},GEN={"en":["Making memories one cold nose at a time.","Our happy place has snow in it.","Plot twist: the family that survived the airport.","Not all who wander are lost. Some are just looking for the toilet.","Collecting moments, not things. Well, a few things.","Today's forecast: 100% chance of fun.","Tag yourself, we're the ones in four jackets.","Proof that we actually left the hotel.","Somewhere on the map, having the best time.","Cold outside, warm inside."],"id":["Bikin kenangan, satu hidung dingin sekali waktu.","Tempat bahagia kami ada saljunya.","Plot twist: keluarga yang selamat dari bandara.","Ga semua yang jalan-jalan itu nyasar. Kadang cari toilet.","Koleksi momen, bukan barang. Ya, sedikit barang sih.","Ramalan hari ini: 100% seru.","Yang pakai empat lapis jaket, itu kami.","Bukti kita beneran keluar hotel.","Di suatu titik di peta, lagi senang-senangnya.","Di luar dingin, di dalam hangat."]},TRIP={"en":["17 days, 2 countries, 1 very tired family.","From Jakarta heat to Alpine snow and Paris lights.","The trip of a lifetime, now in one picture.","Mountains, museums, penguins and way too many croissants.","Our winter adventure, from start to finish.","Every dot on this map is a story we will keep telling."],"id":["17 hari, 2 negara, 1 keluarga yang capek tapi bahagia.","Dari panasnya Jakarta ke salju Alpen dan lampu Paris.","Liburan seumur hidup, dirangkum jadi satu gambar.","Gunung, museum, penguin, dan kebanyakan croissant.","Petualangan musim dingin kami, dari awal sampai akhir.","Tiap titik di peta ini ada ceritanya."]};
 /* names on shared pictures never give away where we sleep */
 const SAFE={'17-des-4':'Basel','18-des-0':'Basel','18-des-5':'Luzern','20-des-0':'Luzern','20-des-3':'Lake Brienz','21-des-0':'Bernese Oberland','21-desb-0':'Bernese Oberland','21-desb-4':'Bernese Oberland','22-des-0':'Bernese Oberland','24-des-0':'Lake Brienz','24-des-4':'Paris','25-des-0':'Paris','26-des-0':'Paris','27-des-0':'Paris','28-des-0':'Paris','31-des-0':'Paris'};
 const BADGE={plane:'Sky Nomad',train:'Window Seat Champion',bus:'Bus Whisperer',cable:'Cable Car Commander',taxi:'Boulevard Cruiser',chalet:'Cosy Cabin Boss',hotel:'Pillow Inspector',eiffel:'Eiffel Believer',arc:'Roundabout Survivor',louvre:'Mona Lisa Spotter',penguin:'Penguin Paparazzi',sled:'Downhill Daredevil',mount:'Summit Squad',lake:'Frozen Lake Fan',bridge:'Bridge Crosser',church:'Bell Tower Hunter',market:'Christmas Market Expert',fall:'Waterfall Chaser',deer:'Wildlife Whisperer',coffee:'Hot Chocolate Critic',bread:'Croissant Connoisseur',bag:'Shopping Bag Athlete',globe:'Science Explorer',wheel:'Sugar Rush Hero',bowl:'Strike Specialist',opera:'Opera Phantom',steak:'Steak Detective',burger:'Burger Boss',pharm:'Skincare Scientist',skate:'Ice Rink Legend',monas:'Jakarta Departure Crew',burj:'Layover Legend',camera:'Golden Hour Pro',cart:'Supermarket Sherpa',ball:'Lakeside Dreamer',mission:'Mission Complete'};
@@ -741,7 +742,7 @@ stu.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=b.
  if(x.tp){ST.tpl=x.tp;if(x.tp==='strip'&&ST.ids.length<2){const m=ST.ids.at(-1);ST.ids=[...dayMem(ST.day).map(p=>p.id).filter(i=>i!==m).slice(-2),m]}const l=stu.querySelector('.tp').scrollLeft;ui();stu.querySelector('.tp').scrollLeft=l;draw4()}
  else if(x.f){ST.fmt=x.f;ui();draw4()}else if(x.sc){ST.scope=x.sc;ui();draw4()}
  else if(x.pk){if(ST.tpl==='strip'){ST.ids=ST.ids.includes(x.pk)?ST.ids.length>1?ST.ids.filter(i=>i!==x.pk):ST.ids:[...ST.ids,x.pk].slice(-4)}else ST.ids=[x.pk];const p=mem.find(q=>q.id===ST.ids.at(-1));ST.day=STOP[p.s].d;ui();draw4()}
- else if(x.cp){ST.cap=FUN[ST.day.id][+x.cp];$('#scap').value=ST.cap;draw4()}
+ else if(x.cp){const l=+x.cp===1?'en':'id',day=[FUN[ST.day.id][+x.cp],...MORE[ST.day.id][l]],src=ST.scope==='trip'&&(ST.tpl==='journey'||ST.tpl==='reel')?TRIP[l]:Math.random()<.7?day:GEN[l],P=src.filter(c=>c!==ST.cap);ST.cap=P[Math.floor(Math.random()*P.length)];$('#scap').value=ST.cap;draw4()}
  else if(x.q==='copy'){const t=ST.cap+'\n\n'+hash();try{await navigator.clipboard.writeText(t);toast('Caption copied.')}catch(_){const q=$('#scap');q.value=t;q.select();try{document.execCommand('copy');toast('Caption copied.')}catch(_){toast('Select the caption and copy it.')}q.value=ST.cap}}
  else if((x.q==='share'||x.q==='save')&&out){const o=out,f=new File([o.b],o.n,{type:o.b.type.split(';')[0]});if(x.q==='share'&&canShare(f)){try{await navigator.share({files:[f]});toast('Tip: tap Copy with hashtags, then paste the caption with it.');return}catch(er){if(er.name==='AbortError')return}}
   const r=await keepFile(o.b,o.n);toast(r?'Saved. Open Instagram, TikTok or WhatsApp and pick it from your gallery.':r===null?'Not saved. You can also press and hold the picture.':'Press and hold the picture to share or save it.')}};
