@@ -632,7 +632,7 @@ const dLab=d=>d.tag+(d.d<'2027'?' December 2026':' January 2027'),dShort=d=>d.ta
 const idb=new Promise(r=>{try{const q=indexedDB.open('holiday-memories',1);q.onupgradeneeded=()=>{q.result.createObjectStore('meta',{keyPath:'id'});q.result.createObjectStore('full')};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null);setTimeout(()=>r(null),4000)}catch(e){r(null)}});
 const tx=async(m,f)=>{const db=await idb;if(!db)throw 0;return new Promise((r,j)=>{const t=db.transaction(['meta','full'],m);let v;f(t.objectStore('meta'),t.objectStore('full'),x=>v=x);t.oncomplete=()=>r(v);t.onerror=t.onabort=()=>j(t.error)})};
 const fullOf=async id=>{if(ram.has(id))return ram.get(id);let q;const v=await tx('readonly',(m,f)=>{q=f.get(id)}).then(()=>q.result).catch(()=>null);return v&&v.b?new Blob([v.b],{type:'image/jpeg'}):null};
-tx('readonly',(m,f,s)=>{const q=m.getAll();q.onsuccess=()=>s(q.result)}).then(v=>{mem=(v||[]).filter(p=>STOP[p.s]).sort((a,b)=>a.t-b.t);if(mem.length){refresh();makePins();countTwins();if(!sel&&!showAll&&exOf(DAYS[di]).length)refit()}return canDir&&tx('readonly',(m,f,s)=>{const q=f.get('_dir');q.onsuccess=()=>s(q.result)}).then(v=>{if(v?.h){dirH=v.h;refresh();autoFind()}}).catch(()=>{})}).catch(()=>{keep=false});
+tx('readonly',(m,f,s)=>{const q=m.getAll();q.onsuccess=()=>s(q.result)}).then(v=>{mem=(v||[]).filter(p=>STOP[p.s]).sort((a,b)=>a.t-b.t);if(mem.length){refresh();makePins();countTwins();}resumeQ();if(mem.length){if(!sel&&!showAll&&exOf(DAYS[di]).length)refit()}return canDir&&tx('readonly',(m,f,s)=>{const q=f.get('_dir');q.onsuccess=()=>s(q.result)}).then(v=>{if(v?.h){dirH=v.h;refresh();autoFind()}}).catch(()=>{})}).catch(()=>{keep=false});
 const at=id=>mem.filter(p=>p.s===id),dayMem=d=>mem.filter(p=>STOP[p.s].d===d);
 function refresh(){const y=body.scrollTop;if(tab==='plan')plan();else if(tab==='album')album();body.scrollTop=y}
 let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4200)}
@@ -657,8 +657,8 @@ const videoOf=async id=>{if(ram.has(id+':v'))return ram.get(id+':v');let q;retur
 /* upload status: stays in view on every tab while photos are being added, then says how it ended */
 const upS=o=>save('liburan-status',{...load('liburan-status',{}),...o});
 function upBar(k,t,i=0,n=0){const e=$('#upl');e.hidden=false;e.className=k;e.disabled=k==='run';e.firstElementChild.textContent=t;e.lastElementChild.style.width=n?i/n*100+'%':'0'}
-$('#upl').onclick=()=>$('#upl').hidden=true;
-{const q=load('liburan-status',{});if(q.s==='run'){upS({s:'stop'});upBar('warn',`Upload stopped at ${q.i} of ${q.n}. `+(q.w==='dir'?'Open Memories and tap Find new photos.':'Pick the same photos again to finish.'))}}
+$('#upl').onclick=e=>{$('#upl').hidden=true;const q=load('liburan-status',{});if(e.target.tagName!=='B'&&q.s==='stop'&&q.w==='dir')findPhotos()};
+{const q=load('liburan-status',{});if(q.s==='run'){upS({s:'stop'});upBar('warn',`Upload stopped at ${q.i} of ${q.n}. `+(q.w==='dir'?'Tap here to continue.':'Pick the same photos again to finish.'))}}
 const upLine=()=>{const q=load('liburan-status',{}),w=q.at?new Date(q.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';return q.s==='run'?'Uploading':q.s==='stop'?`Not finished, stopped at ${q.i} of ${q.n}`:q.s==='part'?'Finished, some files were not added, '+w:q.s==='ok'?'Complete, '+w:''};
 async function take(files){const id=inTo;if(!id||!files.length)return;let ok=0,copy=null;if(inCam&&auto.on&&!IOS)copy=await keepFile(files[0],fileName(id,Date.now(),files[0].type));upBar('run','Adding '+(files.length>1?files.length+' files…':'your photo…'));let z=0;
  for(const f of files){upBar('run',`Adding ${++z} of ${files.length}. Keep the app open.`,z-1,files.length);try{if(isVid(f)&&!await roomFor(f))continue;const q=await shrink(f),{b,w,h,th}=q;
@@ -714,40 +714,55 @@ async function twins(){const L=mem.filter(p=>!p.v&&(p.g||p.t%6e4===0)).sort((a,b
 let twinN=0;const countTwins=async()=>{try{const n=(await twins()).reduce((a,g)=>a+g.length-1,0);if(n!==twinN){twinN=n;if(tab==='album')refresh()}}catch(e){}};
 async function dropTwins(){let n=0;for(const g of await twins()){const stay=g[Math.floor(Math.random()*g.length)];for(const p of g)if(p!==stay){await tx('readwrite',(m,f)=>{m.delete(p.id);f.delete(p.id)}).catch(()=>{});ram.delete(p.id);mem=mem.filter(q=>q!==p);n++}}twinN=0;refresh();makePins();toast(n+' look-alike'+(n===1?'':'s')+' removed. The originals are still in your gallery.')}
 /* one batch after the other, so photos you pick while the folder is being read still get in */
-const hid=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+'.'+t.length};let line=Promise.resolve();const sortIn=(src,quiet,pick)=>line=line.then(()=>sortRun(src,quiet,pick)).catch(e=>console.error(e));
+const hid=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+'.'+t.length};let line=Promise.resolve();/* one upload at a time, also when the map is open twice; must=1: leave it to the other window */
+const solo=(f,must)=>navigator.locks?navigator.locks.request('liburan-upload',{ifAvailable:true},l=>l||!must?f():0):f();
+const sortIn=(src,quiet,pick)=>line=line.then(()=>solo(()=>sortRun(src,quiet,pick))).catch(e=>console.error(e));
+/* picked photos are first copied to a waiting list (keys _q:) in the map, so the upload goes on by itself after the phone closes the app */
+const QK=IDBKeyRange.bound('_q:','_q:\uffff'),dropQ=L=>L.length?tx('readwrite',(m,f)=>L.forEach(k=>f.delete(k))).catch(()=>{}):0,listQ=()=>tx('readonly',(m,f,s)=>{const q=f.getAllKeys(QK);q.onsuccess=()=>s(q.result)});
+async function keepQ(L){const id='_q:'+Date.now()+'-',ks=[];try{const e=await navigator.storage.estimate();if(!keep||L.reduce((a,f)=>a+f.size,0)>(e.quota*.9-e.usage)*.4)return null;save('liburan-salin',id);
+  for(const f of L){upBar('run',`Getting ${ks.length+1} of ${L.length} ready. Keep the app open for now.`,ks.length,L.length);const k=id+String(ks.length).padStart(5,'0');ks.push(k);await tx('readwrite',(m,g)=>{g.put({f},k)})}return ks}catch(e){await dropQ(ks);return null}finally{save('liburan-salin','')}}
+async function*inQ(ks){for(const k of ks){const v=await tx('readonly',(m,f,s)=>{const q=f.get(k);q.onsuccess=()=>s(q.result)}).catch(()=>null);if(v?.f)yield{f:v.f,k}}}
+const resumeQ=()=>line=line.then(()=>solo(async()=>{const cut=load('liburan-salin',''),all=await listQ(),part=cut?all.filter(k=>k.startsWith(cut)):[],ks=all.filter(k=>!part.includes(k));if(cut){save('liburan-salin','');await dropQ(part)}
+  if(ks.length)await sortRun(inQ(ks),false,true);if(cut){upS({s:'stop',i:0,n:part.length,w:'pick'});upBar('warn','The app closed before your photos were ready. Pick the same photos again to finish.')}},1)).catch(e=>console.error(e));
+/* some phones cannot open a video, or a photo, while the app is out of view: those wait until it is back */
+let hidAt=-1;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=performance.now()});
+const front=()=>new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f);f()});
 const many=(n,w)=>n+' '+w+(n===1?'':'s');
 async function sortRun(src,quiet,pick){busyF=true;const was0=load('liburan-status',{});const seen=new Set(load('liburan-scan3',[])),ths=new Map(mem.map(p=>[p.th,p])),Q=[],days=new Set(),fail=[],gone=new Set(pick?[]:load('liburan-hapus',[])),log={},note=(w,r)=>{const k=w?STOP[placeOf(w,null,1)].d.id:'';(log[k]=log[k]||{})[r]=(log[k][r]||0)+1};let del=0,all=0,n=0,vn=0,same=0,out=0,here=0,mv=0,big=0,full=false,G=null,lock=null;
- try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
- const mark=k=>{if(k)seen.add(k)},save2=()=>{save('liburan-scan3',[...seen]);save('liburan-stiker',got)};
+ const awake=async()=>{try{if(!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch(e){}};await awake();document.addEventListener('visibilitychange',awake);
+ const wait=[],mark=k=>{if(!k)return;if(k.startsWith('_q:'))dropQ([k]);else seen.add(k)},save2=()=>{save('liburan-scan3',[...seen]);save('liburan-stiker',got)};
  const flush=async()=>{const g=G;G=null;if(!g||full)return;const{q,w,c}=g.pick,id=placeOf(w,c),p={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),s:id,t:+w,th:q.th,w:q.w,h:q.h,g:1};if(q.v)p.v=1;
   try{await putPic(p,q)}catch(e){if(q.v){big++;note(w,'too big');return}full=true;return}
   mem.push(p);ths.set(q.th,p);days.add(STOP[id].d);q.v?vn++:n++;same+=g.n-1;g.ks.forEach((k,i)=>{mark(k);note(w,i?'look-alikes skipped':'added')});if(!STOP[id].s.m1&&!STOP[id].s.x1)got[id]=1;if((n+vn)%10===0)save2()};
- try{for await(const{f,k,no,bad}of src){if(no){if(bad){all++;fail.push(no);note(0,'could not be read')}continue}all++;if(!quiet||all>20)upBar('run',`Reading files… ${all}`);try{const x=await(isVid(f)?vmeta(f):exif(f)),w=when(x,f),was=placeOf(w,x.c,1);if(!was){out++;continue}Q.push({f,k,w,c:x.c,was})}catch(e){fail.push(f.name);note(0,'could not be read')}}
-  Q.sort((a,b)=>a.w-b.w);let i=0;
-  for(const o of Q){const{f,k,w,c,was}=o;if(full)break;i++;if(!quiet||Q.length>5){upBar('run',`Uploading ${i} of ${Q.length}. Keep the app open.`,i-1,Q.length);upS({s:'run',i:i-1,n:Q.length,w:pick?'pick':'dir'})}
-   try{if(isVid(f)&&!await roomFor(f)){big++;note(w,'too big');continue}let q;try{q=await shrink(f)}catch(e){fail.push(f.name);note(w,'could not be opened');continue}
+ try{for await(const{f,k,no,bad}of src){if(k?.startsWith('_q:'))wait.push(k);if(no){if(bad){all++;fail.push(no);note(0,'could not be read')}continue}all++;if(!quiet||all>20)upBar('run',`Reading files… ${all}`);try{const x=await(isVid(f)?vmeta(f):exif(f)),w=when(x,f),was=placeOf(w,x.c,1);if(!was){out++;continue}Q.push({f,k,w,c:x.c,was})}catch(e){fail.push(f.name);note(0,'could not be read')}}
+  Q.sort((a,b)=>isVid(a.f)-isVid(b.f)||a.w-b.w);let i=0;const N=Q.length;
+  for(const o of Q){const{f,k,w,c,was}=o;if(full)break;if(!o.late)i++;else if(document.hidden){await flush();upBar('run',`Almost done. Open the map to finish the last ${many(Q.length-N,'file')}.`,N-1,N);await front()}if(!quiet||Q.length>5){upBar('run',`Uploading ${i} of ${N}. ${k?'You can use other apps.':'Keep the app open.'}`,i-1,N);upS({s:'run',i:i-1,n:N,w:pick?'pick':'dir'})}
+   try{if(isVid(f)&&!await roomFor(f)){big++;note(w,'too big');continue}
+    /* a file that keeps closing the app is left out the third time */
+    if(k?.startsWith('_q:')){const c=load('liburan-coba',{}),z=c.k===k&&!o.late?c.z+1:1;save('liburan-coba',{k,z});if(z>2){fail.push(f.name);note(w,'could not be opened');continue}}
+    let q;const t0=performance.now(),away=document.hidden;try{q=await shrink(f)}catch(e){if(!o.late&&(away||document.hidden||hidAt>=t0)){o.late=1;Q.push(o);continue}fail.push(f.name);note(w,'could not be opened');continue}
     const h=ths.get(q.th);
     /* already here: move it only if the previous version guessed the place and nobody changed it */
     if(h){here++;note(w,'already here');if(c&&!h.g&&h.t===Math.floor(w/6e4)*6e4&&h.s===was){const id=placeOf(w,c);h.g=1;if(id!==h.s){h.s=id;mv++}if(keep)await tx('readwrite',m=>{m.put(h)})}mark(k);continue}
     if(gone.size&&gone.has(hid(q.th))){del++;note(w,'deleted by you');mark(k);continue}
-    if(!q.v){if(G&&!G.pick.q.v&&w-G.last<=1e4&&await alike(G.th,q.th)){G.n++;G.last=+w;G.ks.push(k);if(Math.random()<1/G.n)G.pick={q,w,c};continue}
+    if(!q.v){if(G&&!G.pick.q.v&&Math.abs(w-G.last)<=1e4&&await alike(G.th,q.th)){G.n++;G.last=+w;G.ks.push(k);if(Math.random()<1/G.n)G.pick={q,w,c};continue}
      await flush();let dup=false;for(const p of mem)if(!p.v&&(p.g||p.t%6e4===0)&&near(p.t,+w)&&await alike(p.th,q.th)){dup=true;break}if(dup){same++;note(w,'look-alikes skipped');mark(k);continue}}
     else await flush();
     G={pick:{q,w,c},n:1,last:+w,ks:[k],th:q.th}}catch(e){console.error(e);fail.push(f.name);note(w,'could not be opened')}}
-  await flush()}finally{busyF=false;save2();lock?.release?.().catch(()=>{})}
+  await flush()}finally{busyF=false;save2();await dropQ(wait);document.removeEventListener('visibilitychange',awake);lock?.release?.().catch(()=>{})}
  if(n||vn||mv){mem.sort((a,b)=>a.t-b.t);try{navigator.storage?.persist?.()}catch(e){}}
  if(all&&(!quiet||n||vn||mv||full)){const L=[`${many(n,'photo')} and ${many(vn,'video')} added`];if(same)L.push(many(same,'look-alike')+' skipped');if(here)L.push(here+' already here');if(del)L.push(del+' deleted by you');if(mv)L.push(mv+' moved to the place they were taken');if(out)L.push(out+' not from the trip dates');if(big)L.push(many(big,'video')+' too big for the space left');if(fail.length)L.push(fail.length+' could not be opened ('+fail.slice(0,3).join(', ')+(fail.length>3?', …':'')+')');if(full)L.push('stopped because this phone is out of space for the map');save('liburan-cek',many(all,'file')+' checked: '+L.join(', ')+'.');save('liburan-rinci',log)}
  const left=fail.length+big,part=left||full,shown=!quiet||n||vn||mv||full||Q.length>5;
  /* a quiet look that finds nothing must not hide an earlier upload that was cut off */
  if(shown||(was0.s!=='part'&&!(was0.s==='stop'&&was0.w==='pick')))upS({s:part?'part':'ok',at:Date.now()});
- if(shown)upBar(part?'warn':'ok',(full?'Stopped, this phone is out of space: ':part?'Finished: ':'Complete: ')+(n+vn?[n&&many(n,'photo'),vn&&many(vn,'video')].filter(Boolean).join(' and ')+' added':mv?many(mv,'photo')+' moved':'nothing new to add')+(left?`, ${left} not added. See Memories`:'')+'.');
+ if(shown)upBar(part?'warn':'ok',(full?'Stopped, this phone is out of space: ':part?'Finished: ':'Complete: ')+(n+vn?[n&&many(n,'photo'),vn&&many(vn,'video')].filter(Boolean).join(' and ')+' added':mv?many(mv,'photo')+' moved':'nothing new to add')+(left?`, ${left} not added. See Memories`:'')+'.');else if(was0.s==='stop'&&was0.w==='dir')upBar('ok','Complete: everything is in.');
  if(!document.activeElement?.matches('input,textarea,select')&&stu.hidden)refresh();makePins();countTwins();
  if(full)toast((n+vn?n+vn+' added, then this':'This')+' phone ran out of space for the map.');else if(n+vn)toast((n?many(n,'photo'):'')+(n&&vn?' and ':'')+(vn?many(vn,'video'):'')+` sorted into ${many(days.size,'day')}.`+(mv?` ${mv} moved to the place they were taken.`:'')+(fail.length?` ${fail.length} could not be opened.`:''));else if(mv)toast(`${many(mv,'photo')} moved to the place they were taken.`);else if(!quiet)toast(fail.length?fail.length+' could not be opened.':big?'That video is too big for the space left.':'No new photos or videos from the trip dates.')}
 async function*inDir(h,all,deep=0){const seen=new Set(all?[]:load('liburan-scan3',[]));for await(const e of h.values()){if(e.kind==='directory'){if(deep<2&&!/^\.|screenshot/i.test(e.name))yield*inDir(e,all,deep+1);continue}
   if(!/\.(jpe?g|png|webp|heic|heif|mp4|mov|m4v|3gp|webm)$/i.test(e.name)||seen.has(e.name))continue;const m=/(20\d\d)-?([01]\d)-?([0-3]\d)/.exec(e.name);if(m&&(m[1]+m[2]+m[3]<'20261216'||m[1]+m[2]+m[3]>'20270102'))continue;
   try{const f=await e.getFile();if(f.lastModified>=+new Date(2026,11,16))yield{f,k:e.name};else yield{no:e.name}}catch(_){yield{no:e.name,bad:1}}}}
-const inPick=function*(L){for(const f of L)yield{f}};
-$('#fauto').onchange=e=>{const L=[...e.target.files];if(L.length){sortIn(inPick(L),false,true)}};
+const inPick=function*(L,ks){for(let i=0;i<L.length;i++)yield{f:L[i],k:ks?.[i]}};
+$('#fauto').onchange=e=>{const L=[...e.target.files];if(L.length)keepQ(L).then(ks=>sortIn(inPick(L,ks),false,true))};
 async function findPhotos(all){if(busyF)return toast('Still sorting photos…');try{if(!dirH){const h=await showDirectoryPicker({id:'camera',startIn:'pictures',mode:'read'});dirH=h;await tx('readwrite',(m,f)=>f.put({h},'_dir')).catch(()=>{});refresh()}
   else if(await dirH.queryPermission({mode:'read'})!=='granted'&&await dirH.requestPermission({mode:'read'})!=='granted')return toast('The map needs your OK to look in the camera folder.');
   await sortIn(inDir(dirH,all))}catch(e){if(e.name==='AbortError')return;dirH=null;refresh();toast('That folder could not be opened. Try Pick photos.')}}
